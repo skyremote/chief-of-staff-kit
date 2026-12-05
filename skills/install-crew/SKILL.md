@@ -79,6 +79,10 @@ pushing). Also list any skills and agents already installed, so you can avoid
 name collisions and spot an existing crew (if one exists, offer `update-crew`
 instead of a fresh install).
 
+Count the rules files below the workspace root while you are reading (the
+`single-root` skill's `scan` does it, and only reads). More than a few means
+item 12 of the interview applies.
+
 > "It looks like you run **A**, **B** and **C**. Should each be its own division
 > skill? Anything missing?" beats twenty cold questions.
 
@@ -127,6 +131,12 @@ Confirm what you inferred; ask only for gaps. Prefer multiple choice.
     routing to division-lead and specialist agents), offer the legacy templates.
     Say plainly that v0.6.0 replaces that shape and why (see the kit README).
     Hook gates and golden tasks apply to either shape.
+12. **One root folder** (optional, default no) → ask: "Do you start every chat
+    in the same folder and keep your work under it?" If yes, offer the
+    single-root option: one root rules file with a folder map, in place of a
+    rules file in every folder. Follow the `single-root` skill (`../single-root/SKILL.md`):
+    ask its Step 3 questions here, and say that every existing rules file is
+    backed up into one JSON file with a tested restore before anything changes.
 
 ## Step 3 — Show the plan, then confirm
 
@@ -142,13 +152,21 @@ Before writing anything, show:
 - any name collision with an existing skill or agent, and the rename you propose;
 - the front-door change, if chosen;
 - the golden tasks you drafted (Step 4.7), so the user can correct any "done"
-  line in the same reply.
+  line in the same reply;
+- the single-root plan, if chosen (`single-root` Step 4): the scan result, the
+  backup folder, the root rules file, where each old text goes and how many
+  files will be retired.
 
 Wait for a yes. This is the only gate; once confirmed, write everything.
 
 ## Step 4 — Render and write
 
-Follow the rendering reference. In order:
+Follow the rendering reference. If the single-root option was chosen, run
+`single-root` Step 5 first, so the backup exists before any file is written.
+Run its Step 6 after item 2 below, so the facts routed out of the old rules
+files land in the division skills, and its Steps 7 and 8 after item 9.
+
+In order:
 
 1. **Main loop** from `templates/main-loop.md`: fill `{{DIVISION_SKILLS}}` (one
    line per installed division skill), `{{FORK_SKILLS}}` (the installed

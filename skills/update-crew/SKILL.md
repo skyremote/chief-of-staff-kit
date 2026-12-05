@@ -52,6 +52,10 @@ directory, or `git pull` an existing clone) and continue unchanged.
 
 ## 2. Choose the path
 
+- **A release that changed no template** (its changelog entry says so; v0.8.1
+  is one) → there is nothing to refresh and nothing to measure. If the crew's
+  marker is the version before it, tell the user what the release added, write
+  the marker (§7) and stop. No backup, no golden-task run.
 - **v0.6 or later** → refresh: merge current template doctrine into each skill,
   agent and the main loop, preserving facts and user-authored lines, and install
   the eval kit (§5) if it is missing. The refresh is one measured change.
@@ -59,6 +63,10 @@ directory, or `git pull` an existing clone) and continue unchanged.
   crew with some roles folded and some still agents is a valid state. If the
   user answers the plan with "stay on agents", apply §8, install the eval kit,
   offer hook gates in the same plan, write the marker and stop.
+
+On any path, if the user starts every chat in one folder and has rules files
+scattered through its subfolders, name the `single-root` skill in the plan or
+the closing report. It runs after the update, with its own plan and backup.
 
 ## 3. Audit every role
 

@@ -1,5 +1,41 @@
 # Changelog
 
+## v0.8.1 — 2026-12-05
+
+A new option for people who run everything from one folder. No template
+changed, so an installed v0.8.0 crew needs no refresh and no golden-task run:
+`update-crew` tells you what is new, writes the version marker and stops.
+
+Why: a workspace run from one root folder tends to collect a rules file in
+every subfolder, often several hundred, most of them copies. A chat started at
+the root reads the root file; a deeper file loads only if the tool happens to
+work in that folder. Moving to one root file is the fix, but it means removing
+hundreds of files with no easy way back, so people do not do it.
+
+- **`single-root` skill.** One root `AGENTS.md` with a folder map, in place of
+  a rules file in every folder. It scans, asks where your files are, shows one
+  plan, backs up, writes the root file, routes every old rule and retires the
+  old files. `CLAUDE.md` beside it holds only `@AGENTS.md`, so every tool reads
+  the same text. Run `/chief-of-staff-kit:single-root`, or choose it in the
+  installer (new interview item 12).
+- **JSON backup with a tested restore (`rules_backup.py`).** `backup` writes
+  every rules file into one JSON file with its text, checksum and permissions,
+  plus a `RESTORE.md` and a copy of the script. `retire` removes a file only
+  when the backup holds an identical copy, and removes nothing if any file
+  changed since the backup. `restore` puts back what is missing and leaves a
+  changed file alone unless you pass `--force`, which saves the current file
+  first. Standard-library Python, no model calls, 18 unit tests.
+- **Identical copies are grouped.** `scan` groups rules files by their text, so
+  the model reads each different text once, not each file.
+- **A rule map.** Every rule-carrying line of an old file goes to the folder
+  map, a division skill, a folder notes file or the house rules, or is dropped
+  for one of three named reasons. An independent reader checks the map before
+  anything is retired.
+- **Left alone:** nested git repositories, folders you choose to keep, and all
+  of your work files. The skill touches rules files only.
+- **`update-crew` short path.** A release that changed no template now ends
+  after the notice and the marker.
+
 ## v0.8.0 — 2026-11-10
 
 The chief of staff is rewritten for the newest models (Fable 5.2 generation).

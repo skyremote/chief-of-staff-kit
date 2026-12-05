@@ -53,6 +53,35 @@ voice, filing, open work) only when the work touches it.
 | **Hook gates** | PreToolUse hooks with `"onFailure": "block"` | Hard rules in prose get forgotten; a hook runs every time |
 | **golden-tasks.md** | Real tasks with "done" lines, run by `golden.py` in test mode | So "this is better" is a score, not an opinion |
 
+## One root folder (optional)
+
+Some people start every chat in the same folder and keep all their work under
+it. They often end up with a rules file in every folder, hundreds of them, most
+of them copies. Which ones load depends on where the work wanders, and nobody
+dares delete them because there is no easy way back.
+
+The `single-root` option replaces them with one root `AGENTS.md`: a folder map
+that says where each kind of work goes and names the skill or notes file that
+holds the detail. The installer offers it, or run it by itself:
+
+```text
+/chief-of-staff-kit:single-root
+```
+
+1. **It scans**, and groups identical copies, so hundreds of files become a
+   handful of texts to read.
+2. **It asks where your files are**: the root, what each folder holds, what
+   lives outside it, which folders must keep their own rules.
+3. **One plan, one yes.** Nothing is written before it.
+4. **It backs up every rules file into one JSON file**, with each file's text,
+   checksum and permissions, a `RESTORE.md` and a copy of the restore script.
+5. **It routes every old rule** to the folder map, a division skill, a notes
+   file or the house rules, and writes a rule map so no line is lost.
+6. **It retires the old files**, and only those the backup holds an identical
+   copy of. One command puts everything back.
+
+It touches rules files only. Your work files are never moved or deleted.
+
 ## Why one loop
 
 Up to v0.5.0 this kit installed an org chart: a chief of staff that routed to a
@@ -196,6 +225,7 @@ by hand.
 ```bash
 git clone https://github.com/skyremote/chief-of-staff-kit
 cp -r chief-of-staff-kit/skills/install-crew ~/.claude/skills/
+cp -r chief-of-staff-kit/skills/single-root ~/.claude/skills/   # optional: the one-root-folder option
 ```
 
 Then ask Claude to **install the crew**.
@@ -236,13 +266,15 @@ skills/install-crew/
     legacy/            the v0.5 agent templates, unchanged
   references/          how to render for Claude Code and Codex
 skills/update-crew/    in-place updater and v0.5 → one-loop migration
+skills/single-root/    one root rules file: scan, interview, JSON backup, routing, restore
 skills/advisor/        advisor adoption and verification runbook
 assets/                README art
 tests/                 python3 -m unittest discover tests (no model calls)
 ```
 
 Everything is Markdown, plus POSIX shell scripts for the gates and the notice,
-and two standard-library Python scripts for the golden tasks. There is no build
+two standard-library Python scripts for the golden tasks and one for the rules
+backup. There is no build
 step; the installer follows
 [`skills/install-crew/SKILL.md`](skills/install-crew/SKILL.md).
 
